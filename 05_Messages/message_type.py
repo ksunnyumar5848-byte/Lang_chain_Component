@@ -27,5 +27,8 @@ def main():
     if not api_model:
         sys.exit("You have the not gemini api model in the dot env file ")
 
-    
-    
+    model=ChatGoogleGenerativeAI(model=model, api_key=api_key, temperature=0)
+
+    response=model.invoke([system,human])
+
+    print(response.type, response.content)
